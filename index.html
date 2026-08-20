@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>맛잼도시 대전 | 현지인 찐맛집 & 빵지순례 완벽 가이드</title>
+    <meta name="description" content="대전 현지인들이 직접 검증한 진짜 맛집! 오씨칼국수, 태평소국밥, 성심당, 진로집, 갈리단길 핫플까지 침샘 자극 비주얼과 현지인 주문 꿀팁 총정리">
+    <meta name="keywords" content="대전맛집, 대전현지인맛집, 성심당, 오씨칼국수, 태평소국밥, 진로집, 두부두루치기, 대전빵지순례, 유성온천맛집">
+    
+    <!-- Open Graph (SNS 공유) -->
+    <meta property="og:title" content="맛잼도시 대전 | 현지인 찐맛집 & 빵지순례 가이드">
+    <meta property="og:description" content="대전 시민들이 사랑하는 1티어 칼국수, 두루치기, 소국밥, 성심당 맛집 큐레이션">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80">
+    
+    <!-- Web Fonts (Pretendard & Gmarket Sans) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet.js (Map Library) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Canvas Confetti (Particle Effects) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+    <!-- ======================================================================
+         1. Header & Navigation
+         ====================================================================== -->
+    <header class="site-header" id="header">
+        <div class="header-container">
+            <a href="#" class="logo-link">
+                <div class="logo-badge">🍜</div>
+                <div class="logo-text">
+                    <h1>맛잼도시 대전</h1>
+                    <p>Daejeon Taste Atlas</p>
+                </div>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#restaurants" class="nav-link active">맛집 탐색</a>
+                <a href="#map" class="nav-link">맛집 지도</a>
+                <a href="#roulette" class="nav-link">오늘 뭐 먹지?</a>
+                <a href="#courses" class="nav-link">추천 여행 코스</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#roulette" class="btn-roulette-header">
+                    <i data-lucide="sparkles"></i>
+                    <span>룰렛 추천</span>
+                </a>
+                <button class="btn-wishlist" id="openWishlistBtn" title="내가 찜한 맛집">
+                    <i data-lucide="heart"></i>
+                    <span class="wishlist-badge wishlistCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         2. Hero Section (Header Banner & Search)
+         ====================================================================== -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-pill">
+                    <i data-lucide="flame"></i> 대전 현지인이 검증한 별점 4.7+ 찐맛집 가이드
+                </div>
+                <h2 class="hero-title">
+                    '노잼도시'라고요? No!<br>
+                    <span>맛으로 가득 찬 대전</span>의 진짜 매력
+                </h2>
+                <p class="hero-subtitle">
+                    바다의 감칠맛이 터지는 물총칼국수, 50년 원조 두부두루치기, 24시 진한 소국밥부터<br>
+                    전국을 뒤흔든 성심당 빵지순례와 갈리단길 감성 핫플까지 모두 모았습니다.
+                </p>
+
+                <!-- Search Input Box -->
+                <div class="hero-search-box">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="heroSearchInput" class="hero-search-input" placeholder="식당 이름, 메뉴(물총조개, 수육, 휘낭시에), 지역명 검색...">
+                    <button class="btn-hero-search" onclick="renderRestaurants()">
+                        <i data-lucide="utensils"></i> 맛집 찾기
+                    </button>
+                </div>
+
+                <!-- Quick Tags -->
+                <div class="quick-tags">
+                    <span class="tag-label">인기 태그:</span>
+                    <button class="tag-chip" data-tag="물총조개폭탄">#물총조개폭탄</button>
+                    <button class="tag-chip" data-tag="성심당">#성심당</button>
+                    <button class="tag-chip" data-tag="두부두루치기원조">#두부두루치기</button>
+                    <button class="tag-chip" data-tag="24시간영업">#24시간영업</button>
+                    <button class="tag-chip" data-tag="가성비">#가성비최강</button>
+                    <button class="tag-chip" data-tag="백종원">#백종원3대천왕</button>
+                    <button class="tag-chip" data-tag="송중기단골">#송중기단골</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         3. Filter & Sort Sticky Bar
+         ====================================================================== -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-wrapper">
+                <!-- Category Tabs -->
+                <div class="category-tabs">
+                    <button class="cat-tab active" data-category="all">
+                        <span class="tab-icon">✨</span>
+                        <span>전체 맛집</span>
+                    </button>
+                    <button class="cat-tab" data-category="noodle">
+                        <span class="tab-icon">🍜</span>
+                        <span>칼국수 & 두루치기</span>
+                    </button>
+                    <button class="cat-tab" data-category="soup">
+                        <span class="tab-icon">🍲</span>
+                        <span>국밥 & 찌개/탕</span>
+                    </button>
+                    <button class="cat-tab" data-category="bakery">
+                        <span class="tab-icon">🍞</span>
+                        <span>베이커리 & 디저트</span>
+                    </button>
+                    <button class="cat-tab" data-category="meat">
+                        <span class="tab-icon">🥩</span>
+                        <span>고기 & 구이/수육</span>
+                    </button>
+                    <button class="cat-tab" data-category="trendy">
+                        <span class="tab-icon">🍝</span>
+                        <span>트렌디 & 양식/일식</span>
+                    </button>
+                </div>
+
+                <!-- District Filter & Sort Selection -->
+                <div class="sub-filter-bar">
+                    <div class="district-filters">
+                        <button class="dist-btn active" data-dist="all">전체 지역</button>
+                        <button class="dist-btn" data-dist="중구">중구 (성심당/선화동)</button>
+                        <button class="dist-btn" data-dist="서구">서구 (둔산/갈마동)</button>
+                        <button class="dist-btn" data-dist="유성구">유성구 (온천/궁동)</button>
+                        <button class="dist-btn" data-dist="동구">동구 (대전역/소제동)</button>
+                        <button class="dist-btn" data-dist="대덕구">대덕구 (중리동)</button>
+                    </div>
+
+                    <div class="sort-and-view">
+                        <select id="sortSelect" class="select-sort">
+                            <option value="rating">⭐ 평점 높은 순</option>
+                            <option value="reviews">💬 리뷰 많은 순</option>
+                            <option value="name">가나다순</option>
+                        </select>
+                        <button class="view-toggle-btn" onclick="document.getElementById('map').scrollIntoView({behavior:'smooth'})">
+                            <i data-lucide="map-pin"></i> 지도 보기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         4. Restaurant Cards Grid Section
+         ====================================================================== -->
+    <main class="restaurants-section" id="restaurants">
+        <div class="container">
+            <div class="section-header-row">
+                <div class="section-title">
+                    <h2>
+                        <i data-lucide="award" style="color:var(--primary);"></i> 대전 찐맛집 리스트
+                    </h2>
+                    <p>실제 대전 시민들이 줄 서서 먹는 검증된 맛집들만 엄선했습니다.</p>
+                </div>
+                <span class="restaurant-count-badge" id="restaurantCountBadge">총 22개 맛집</span>
+            </div>
+
+            <!-- Dynamic Restaurant Cards Grid -->
+            <div class="restaurant-grid" id="restaurantGrid">
+                <!-- Javascript will inject cards here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================================================================
+         5. Interactive Map Section (Leaflet.js)
+         ====================================================================== -->
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-header-row">
+                <div class="section-title">
+                    <h2><i data-lucide="map" style="color:var(--primary);"></i> 대전 맛집 한눈에 보기 지도</h2>
+                    <p>현재 필터링된 식당들의 위치를 지도에서 확인하고 마커를 클릭해 보세요.</p>
+                </div>
+            </div>
+
+            <div class="map-container-box">
+                <div id="daejeonMap"></div>
+                <div class="map-floating-panel">
+                    <h4>📍 대전 5개 구 전역 핀</h4>
+                    <p>마커를 클릭하면 식당 사진, 별점 및 상세 정보를 확인하실 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         6. "What to Eat Today?" Roulette Section
+         ====================================================================== -->
+    <section class="roulette-section" id="roulette">
+        <div class="container">
+            <div class="roulette-container">
+                <div class="roulette-info">
+                    <h2>
+                        오늘 대전에서<br>
+                        <span>어떤 음식을 먹을지 고민되시나요?</span>
+                    </h2>
+                    <p>
+                        결정 장애는 이제 그만! 대전 현지인 대표 메뉴 룰렛을 돌려보세요.<br>
+                        또는 오늘 나의 상황에 맞는 테마 버튼을 눌러보세요.
+                    </p>
+
+                    <!-- Quick Situations -->
+                    <div class="roulette-situation-tags">
+                        <button class="sit-btn" onclick="selectSituation('혼밥')">🎒 나홀로 혼밥</button>
+                        <button class="sit-btn" onclick="selectSituation('비오는날')">🌧️ 비오는 날 칼국수</button>
+                        <button class="sit-btn" onclick="selectSituation('해장')">🥣 칼칼 시원 해장</button>
+                        <button class="sit-btn" onclick="selectSituation('데이트')">💑 데이트 & 핫플</button>
+                        <button class="sit-btn" onclick="selectSituation('24시간')">🌙 24시 새벽 야식</button>
+                    </div>
+
+                    <div style="font-size:0.85rem; color:#A0AAB5; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="info"></i> 룰렛 버튼을 누르면 당첨된 식당의 상세 정보가 바로 열립니다.
+                    </div>
+                </div>
+
+                <!-- Canvas Roulette Wheel -->
+                <div class="roulette-wheel-box">
+                    <div class="wheel-wrapper">
+                        <div class="roulette-pointer"></div>
+                        <canvas id="rouletteCanvas"></canvas>
+                        <button class="btn-spin-roulette" id="spinRouletteBtn">
+                            <i data-lucide="sparkles" style="font-size:1.1rem; color:#FF4713;"></i>
+                            <span>START</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         7. Recommended Theme Travel Courses Section
+         ====================================================================== -->
+    <section class="courses-section" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2><i data-lucide="compass" style="color:var(--primary);"></i> 대전 미식 여행 맞춤 코스</h2>
+                <p>대전이 처음이신가요? 실패 없는 테마별 1일 미식 코스를 추천합니다.</p>
+            </div>
+
+            <div class="course-cards-wrapper" id="themeCoursesWrapper">
+                <!-- Javascript will inject courses here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         8. Restaurant Detail Modal
+         ====================================================================== -->
+    <div class="modal-overlay" id="detailModalOverlay">
+        <div class="detail-modal" id="detailModal">
+            <button class="btn-modal-close" id="detailModalCloseBtn" title="닫기">
+                <i data-lucide="x"></i>
+            </button>
+            <div id="detailModalContent">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         9. Wishlist Slide Drawer
+         ====================================================================== -->
+    <aside class="wishlist-drawer" id="wishlistDrawer">
+        <div class="wishlist-header">
+            <h3><i data-lucide="heart" style="color:var(--red); fill:var(--red);"></i> 나의 찜 목록 (<span class="wishlistCount">0</span>)</h3>
+            <button class="btn-remove-wish" id="closeWishlistBtn" title="닫기">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="wishlist-body" id="wishlistDrawerList">
+            <!-- Injected via JavaScript -->
+        </div>
+
+        <div class="wishlist-footer">
+            <button class="btn-clear-wish" id="clearWishlistBtn">
+                <i data-lucide="trash"></i> 찜 목록 모두 비우기
+            </button>
+        </div>
+    </aside>
+    <div class="modal-overlay" id="wishlistOverlay" style="z-index:2400;"></div>
+
+    <!-- ======================================================================
+         10. Site Footer
+         ====================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="logo-badge" style="width:32px; height:32px; font-size:1.1rem;">🍜</div>
+                        <h3>맛잼도시 대전 (Daejeon Taste)</h3>
+                    </div>
+                    <p>
+                        대전의 다채롭고 깊은 미식 문화를 알리기 위해 현지인들의 솔직한 평가와 단골 식당들을 기반으로 정성스레 제작된 큐레이션 웹 애플리케이션입니다.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>카테고리 바로가기</h4>
+                    <div class="footer-links">
+                        <a href="#restaurants" onclick="document.querySelector('[data-category=noodle]').click()">칼국수 & 두루치기</a>
+                        <a href="#restaurants" onclick="document.querySelector('[data-category=soup]').click()">원조 24시 소국밥</a>
+                        <a href="#restaurants" onclick="document.querySelector('[data-category=bakery]').click()">성심당 & 빵지순례</a>
+                        <a href="#restaurants" onclick="document.querySelector('[data-category=trendy]').click()">소제동 & 갈리단길 핫플</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>주요 편의 기능</h4>
+                    <div class="footer-links">
+                        <a href="#map">대전 맛집 지도 뷰</a>
+                        <a href="#roulette">오늘 뭐 먹지? 룰렛</a>
+                        <a href="#courses">대전 당일치기 코스</a>
+                        <a href="javascript:void(0)" onclick="openWishlistDrawer()">내 위시리스트</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 맛잼도시 대전 (Daejeon Taste Atlas). Made for all food lovers traveling to Daejeon.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/roulette.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

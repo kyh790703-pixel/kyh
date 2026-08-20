@@ -1,0 +1,138 @@
+/* ==========================================================================
+   ✨ 맛잼도시 대전 - Micro-Interactions & Animations
+   ========================================================================== */
+
+/* Fade & Slide In Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 71, 19, 0.4);
+    }
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 12px rgba(255, 71, 19, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 71, 19, 0);
+    }
+}
+
+@keyframes shine {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Restaurant Card Animation */
+.restaurant-card {
+    animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Stagger Animation for Cards */
+.restaurant-grid > .restaurant-card:nth-child(1) { animation-delay: 0.05s; }
+.restaurant-grid > .restaurant-card:nth-child(2) { animation-delay: 0.1s; }
+.restaurant-grid > .restaurant-card:nth-child(3) { animation-delay: 0.15s; }
+.restaurant-grid > .restaurant-card:nth-child(4) { animation-delay: 0.2s; }
+.restaurant-grid > .restaurant-card:nth-child(5) { animation-delay: 0.25s; }
+.restaurant-grid > .restaurant-card:nth-child(6) { animation-delay: 0.3s; }
+
+/* Pulse Glow for Featured Badge */
+.card-badge-local {
+    animation: pulse 3s infinite;
+}
+
+/* Shimmer Loading Skeleton */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shine 1.5s infinite;
+}
+
+/* Map Custom Pin Animation */
+.custom-map-marker {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.custom-map-marker:hover {
+    transform: scale(1.25) translateY(-5px);
+    z-index: 1000 !important;
+}
+
+.marker-pin {
+    background: #FF4713;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    white-space: nowrap;
+    border: 2px solid white;
+}
+
+.marker-pin.bakery { background: #FF9F1C; }
+.marker-pin.soup { background: #E71D36; }
+.marker-pin.meat { background: #8338EC; }
+.marker-pin.trendy { background: #2EC4B6; }
+
+/* Toast Notification Animation */
+.toast-notification {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(26, 29, 32, 0.95);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+}
+
+.toast-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
